@@ -1,76 +1,102 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>わんスタ☆ 中学1問1答｜単元別の一問一答と動画</title>
-<meta name="description" content="中学生のテスト対策に。単元ごとの一問一答と、全問の解説動画。">
+<title>わんスタ☆ 中学1問1答｜単元別の一問一答と解説動画</title>
+<meta name="description" content="中学生のテスト対策に。社会の単元ごとの一問一答（5 問で力だめし）と、全問を解説する動画。">
 <link rel="canonical" href="https://wansta-mashiro.github.io/wansta-quiz/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="わんスタ☆ 中学1問1答｜単元別の一問一答と動画">
-<meta property="og:description" content="中学生のテスト対策に。単元ごとの一問一答と、全問の解説動画。">
+<meta property="og:title" content="わんスタ☆ 中学1問1答｜単元別の一問一答と解説動画">
+<meta property="og:description" content="中学生のテスト対策に。社会の単元ごとの一問一答（5 問で力だめし）と、全問を解説する動画。">
 <meta property="og:url" content="https://wansta-mashiro.github.io/wansta-quiz/">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://wansta-mashiro.github.io/wansta-quiz/img/icon.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#24493b">
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;background:#f6f3ea;color:#2b2b2b;line-height:1.7}
-header{background:#24493b;color:#fff;padding:14px 16px}
-header .ch{font-size:13px;opacity:.85}
-header .ch a{color:#fff;text-decoration:none}
-header h1{margin:4px 0 0;font-size:20px}
-.wrap{display:flex;flex-direction:column;max-width:1080px;margin:0 auto}
-main{width:100%;max-width:720px;margin:0 auto;padding:16px}
-.toc{order:2;padding:8px 16px 16px;font-size:14px}
-.toc h2{font-size:15px;margin:0 0 8px;color:#24493b}
-.toc h3{font-size:15px;font-weight:700;margin:16px 0 6px;padding:4px 10px;color:#24493b;background:#e3ecdf;border-left:4px solid #24493b;border-radius:4px}
-.toc ul{list-style:none;margin:0;padding:0}
-.toc li a{display:block;padding:6px 8px;border-radius:6px;color:#2b2b2b;text-decoration:none}
-.toc li a:hover{background:#e9e3d3}
-.toc li a[aria-current]{background:#24493b;color:#fff;font-weight:700}
-@media(min-width:960px){
- .wrap{flex-direction:row;align-items:flex-start}
- .toc{order:0;width:260px;flex:none;position:sticky;top:0;max-height:100vh;overflow:auto;padding:16px}
- main{order:1;margin:0}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;
+ background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.10),transparent 55%),
+ radial-gradient(ellipse at 90% 100%,rgba(255,255,255,.06),transparent 50%),
+ linear-gradient(160deg,#1d3a2f 0%,#24493b 55%,#2c5646 100%);
+ border-bottom:14px solid #b98a5a;box-shadow:inset 0 -4px 0 #8f6640}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+ background-image:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 7px)}
+.hero-in{position:relative;max-width:1080px;margin:0 auto;padding:40px 20px 48px;display:flex;flex-direction:column-reverse;gap:24px;align-items:center;text-align:center}
+.badge{display:inline-block;background:#ffd84d;color:#24493b;font-weight:800;font-size:13px;border-radius:999px;padding:4px 14px;letter-spacing:.05em}
+.hero h1{font-size:30px;line-height:1.35;margin:14px 0 10px;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hero h1 em{font-style:normal;color:#ffd84d;background:linear-gradient(transparent 70%,rgba(255,216,77,.35) 70%)}
+.hero p.tag{margin:0 0 22px;font-size:15px;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 24px;font-size:15px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:#ffd84d;color:#24493b;box-shadow:0 4px 0 #c9a72a}
+.btn.sec{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.7)}
+.mascot{position:relative;width:180px;height:180px;flex:none}
+.mascot img{width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);object-fit:cover;background:#fff}
+.mascot span{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#c2552d;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 12px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+@media(min-width:860px){
+ .hero-in{flex-direction:row;text-align:left;justify-content:space-between;padding:64px 24px 72px}
+ .hero h1{font-size:44px}
+ .cta{justify-content:flex-start}
+ .mascot{width:260px;height:260px}
 }
-.video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
-.video iframe,.video img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.video .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#f00;border-radius:12px}
-.video .play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
-.lead{margin:0 0 12px;font-size:15px}
-.h2{font-size:17px;margin:28px 0 12px;color:#24493b}
-.top{margin:12px 0 0}
-.end{background:#fff;border-radius:12px;padding:16px;margin:24px 0 8px;text-align:center;border:2px solid transparent;transition:border-color .3s}
-.end.done{border-color:#c2552d}
-.endmsg{margin:0;font-weight:700}
-.end .more{margin:12px 0 0}
-.q{background:#fff;border-radius:10px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.q .no{display:inline-block;background:#24493b;color:#fff;font-size:12px;border-radius:4px;padding:1px 8px;margin-bottom:6px}
-.q p{margin:0 0 8px;font-weight:600}
-details summary{cursor:pointer;color:#c2552d;font-weight:600;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary::before{content:"▶ 答えを見る"}
-details[open] summary::before{content:"▼ 答え"}
-.ans{font-size:18px;font-weight:700;margin:6px 0 2px}
-.exp{font-size:14px;color:#555;margin:0}
-.fig{display:block;width:100%;height:auto;border-radius:8px;margin:10px 0 0}
-.more{display:block;text-align:center;background:#c2552d;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px;margin:24px 0 8px}
-.pn{display:flex;gap:8px;margin:20px 0 8px}
-.pn a{flex:1;display:block;background:#fff;border-radius:10px;padding:10px 12px;color:#24493b;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.pn a small{display:block;font-size:12px;color:#777}
-.pn a b{font-size:15px}
-.pn .next{text-align:right}
-.pn .gap{flex:1}
-.sub{text-align:center;font-size:14px}
-.sub a{color:#24493b}
-.idx h2{font-size:17px;color:#24493b;margin:24px 0 8px}
-.idx ul{list-style:none;padding:0;margin:0}
-.idx li a{display:block;background:#fff;border-radius:8px;padding:10px 14px;margin:0 0 8px;color:#2b2b2b;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-footer{text-align:center;font-size:12px;color:#777;padding:24px 16px}
+.stats{max-width:1080px;margin:-30px auto 0;padding:0 16px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff;border-radius:14px;padding:14px 8px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.stat b{display:block;font-size:26px;color:#24493b;line-height:1.2}
+.stat small{font-size:12px;color:#666}
+.wrap{max-width:1080px;margin:0 auto;padding:8px 16px 24px}
+.sec-t{font-size:20px;margin:36px 0 14px;color:#24493b;text-align:center}
+.steps{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border-radius:14px;padding:16px 16px 16px 60px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.step i{position:absolute;left:14px;top:16px;width:34px;height:34px;border-radius:50%;background:#24493b;color:#ffd84d;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:#666}
+.subj{margin:40px 0 0}
+.subj h2{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 14px}
+.subj h2::before{content:"";width:8px;height:26px;border-radius:4px;background:var(--c)}
+.subj h2 small{font-size:13px;color:#777;font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{display:block;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:transform .15s,box-shadow .15s;border-top:4px solid var(--c)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.card .th{position:relative;padding-top:56.25%;background:#ddd}
+.card .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .no{position:absolute;left:8px;top:8px;background:var(--c);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:1px 8px}
+.card .bd{padding:10px 12px 12px}
+.card .nm{font-weight:800;font-size:14px;line-height:1.45}
+.card .ct{font-size:12px;color:#777;margin-top:2px}
+.yt{margin:48px 0 8px;background:#24493b;color:#fff;border-radius:16px;padding:24px 20px;text-align:center}
+.yt p{margin:0 0 14px}
+footer{text-align:center;font-size:12px;color:#777;padding:24px 16px 32px}
 </style></head>
 <body>
-<header><div class="ch">わんスタ☆【ましろ先生の中学1問1答】</div><h1>単元別の一問一答</h1></header>
-<main class="idx">
-<p class="lead">単元を選んで、まずは 5 問で力だめし。全問と解説は動画で。</p>
-<h2>社会（公民）</h2><ul><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2901-%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A.html">現代社会</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2902-%E4%BA%BA%E6%A8%A9.html">人権</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2903-%E6%94%BF%E6%B2%BB.html">政治</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2904-%E7%B5%8C%E6%B8%88.html">経済</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2905-%E5%9B%BD%E9%9A%9B%E7%A4%BE%E4%BC%9A.html">国際社会</a></li></ul><h2>社会（地理）</h2><ul><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2901-%E4%B8%96%E7%95%8C%E3%81%AE%E3%81%99%E3%81%8C%E3%81%9F.html">世界のすがた</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2902-%E6%97%A5%E6%9C%AC%E3%81%AE%E3%81%99%E3%81%8C%E3%81%9F.html">日本のすがた</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2903-%E4%BA%BA%E3%80%85%E3%81%AE%E7%94%9F%E6%B4%BB%E3%81%A8%E7%92%B0%E5%A2%83.html">人々の生活と環境</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2904-%E3%82%A2%E3%82%B8%E3%82%A2%E5%B7%9E.html">アジア州</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2905-%E3%83%A8%E3%83%BC%E3%83%AD%E3%83%83%E3%83%91%E5%B7%9E.html">ヨーロッパ州</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2906-%E3%82%A2%E3%83%95%E3%83%AA%E3%82%AB%E5%B7%9E.html">アフリカ州</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2907-%E5%8C%97%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E5%B7%9E.html">北アメリカ州</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2908-%E5%8D%97%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E5%B7%9E.html">南アメリカ州</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2909-%E3%82%AA%E3%82%BB%E3%82%A2%E3%83%8B%E3%82%A2%E5%B7%9E.html">オセアニア州</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2919-%E4%B8%96%E7%95%8C%E5%9C%B0%E7%90%86%E7%B7%8F%E3%81%BE%E3%81%A8%E3%82%81.html">世界地理総まとめ</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2920-%E6%97%A5%E6%9C%AC%E5%9C%B0%E7%90%86%E7%B7%8F%E3%81%BE%E3%81%A8%E3%82%81.html">日本地理総まとめ</a></li></ul><h2>社会（歴史）</h2><ul><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2901-%E4%BA%BA%E9%A1%9E%E3%81%AE%E8%AA%95%E7%94%9F%EF%BD%9E%E5%BC%A5%E7%94%9F%E6%99%82%E4%BB%A3.html">人類の誕生～弥生時代</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2902-%E5%BC%A5%E7%94%9F%E3%83%BB%E5%8F%A4%E5%A2%B3%E3%83%BB%E9%A3%9B%E9%B3%A5%E6%99%82%E4%BB%A3.html">弥生・古墳・飛鳥時代</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2903-%E5%A5%88%E8%89%AF%E6%99%82%E4%BB%A3%E3%83%BB%E5%B9%B3%E5%AE%89%E6%99%82%E4%BB%A3.html">奈良時代・平安時代</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2904-%E6%AD%A6%E5%A3%AB%E3%81%AE%E3%81%8A%E3%81%93%E3%82%8A%EF%BD%9E%E9%8E%8C%E5%80%89%E6%99%82%E4%BB%A3.html">武士のおこり～鎌倉時代</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2905-%E5%8D%97%E5%8C%97%E6%9C%9D%E3%83%BB%E5%AE%A4%E7%94%BA%E3%83%BB%E6%88%A6%E5%9B%BD%E6%99%82%E4%BB%A3.html">南北朝・室町・戦国時代</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2906-%E5%A4%A7%E8%88%AA%E6%B5%B7%E6%99%82%E4%BB%A3%E3%83%BB%E5%AE%89%E5%9C%9F%E6%A1%83%E5%B1%B1%E6%99%82%E4%BB%A3.html">大航海時代・安土桃山時代</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2907-%E6%B1%9F%E6%88%B8%E6%99%82%E4%BB%A31.html">江戸時代1</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2908-%E6%B1%9F%E6%88%B8%E6%99%82%E4%BB%A32.html">江戸時代2</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2909-%E6%B1%9F%E6%88%B8%E6%99%82%E4%BB%A33.html">江戸時代3</a></li><li><a href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2920-%E5%85%A8%E7%AF%84%E5%9B%B2%E7%B7%8F%E3%81%BE%E3%81%A8%E3%82%81.html">全範囲総まとめ</a></li></ul>
-<p class="sub"><a href="https://www.youtube.com/channel/UCtqV0-lqCwfTtmECc4A13vg" target="_blank" rel="noopener">YouTube チャンネルへ</a></p>
+<section class="hero"><div class="hero-in">
+<div>
+<span class="badge">中学生のテスト対策</span>
+<h1>テスト前の確認は<br><em>1問1答</em>でサクッと。</h1>
+<p class="tag">単元をえらんで、まずは 5 問で力だめし。<br>全問と解説は、ましろ先生の動画で。</p>
+<div class="cta"><a class="btn pri" href="#units">単元をえらぶ ↓</a><a class="btn sec" href="https://www.youtube.com/channel/UCtqV0-lqCwfTtmECc4A13vg" target="_blank" rel="noopener">YouTube チャンネル ▶</a></div>
+</div>
+<div class="mascot"><img src="img/icon.jpg" alt="ましろ先生" width="360" height="360"><span>ましろ先生</span></div>
+</div></section>
+<div class="stats">
+<div class="stat"><b>26</b><small>単元</small></div>
+<div class="stat"><b>1,305</b><small>問</small></div>
+<div class="stat"><b>全問</b><small>動画で解説</small></div>
+</div>
+<main class="wrap">
+<h2 class="sec-t">使い方</h2>
+<div class="steps">
+<div class="step"><i>1</i><b>単元をえらぶ</b><span>テストに出る単元を下の一覧から。</span></div>
+<div class="step"><i>2</i><b>5 問で力だめし</b><span>答えはタップで。解説の絵つき。</span></div>
+<div class="step"><i>3</i><b>動画で全問チェック</b><span>残りの問題と解説は動画で。聞き流しにも。</span></div>
+</div>
+<div id="units"><section class="subj" style="--c:#2f6fb5"><h2>社会（公民）<small>5 単元</small></h2><div class="grid"><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2901-%E7%8F%BE%E4%BB%A3%E7%A4%BE%E4%BC%9A.html"><div class="th"><img src="https://i.ytimg.com/vi/BnkJRnrVpxQ/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">01</span></div><div class="bd"><div class="nm">現代社会</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2902-%E4%BA%BA%E6%A8%A9.html"><div class="th"><img src="https://i.ytimg.com/vi/GrejcJXYtJ8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">02</span></div><div class="bd"><div class="nm">人権</div><div class="ct">全31問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2903-%E6%94%BF%E6%B2%BB.html"><div class="th"><img src="https://i.ytimg.com/vi/kb9lo9tENVA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">03</span></div><div class="bd"><div class="nm">政治</div><div class="ct">全41問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2904-%E7%B5%8C%E6%B8%88.html"><div class="th"><img src="https://i.ytimg.com/vi/QVKhTh7JbRw/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">04</span></div><div class="bd"><div class="nm">経済</div><div class="ct">全33問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%85%AC%E6%B0%91%2905-%E5%9B%BD%E9%9A%9B%E7%A4%BE%E4%BC%9A.html"><div class="th"><img src="https://i.ytimg.com/vi/VyV2dRS_hRQ/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">05</span></div><div class="bd"><div class="nm">国際社会</div><div class="ct">全30問・動画つき</div></div></a></div></section><section class="subj" style="--c:#2e8b57"><h2>社会（地理）<small>11 単元</small></h2><div class="grid"><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2901-%E4%B8%96%E7%95%8C%E3%81%AE%E3%81%99%E3%81%8C%E3%81%9F.html"><div class="th"><img src="https://i.ytimg.com/vi/-VK54cbCzG0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">01</span></div><div class="bd"><div class="nm">世界のすがた</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2902-%E6%97%A5%E6%9C%AC%E3%81%AE%E3%81%99%E3%81%8C%E3%81%9F.html"><div class="th"><img src="https://i.ytimg.com/vi/CzsCOYUJbzo/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">02</span></div><div class="bd"><div class="nm">日本のすがた</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2903-%E4%BA%BA%E3%80%85%E3%81%AE%E7%94%9F%E6%B4%BB%E3%81%A8%E7%92%B0%E5%A2%83.html"><div class="th"><img src="https://i.ytimg.com/vi/dqxZS-HTYu0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">03</span></div><div class="bd"><div class="nm">人々の生活と環境</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2904-%E3%82%A2%E3%82%B8%E3%82%A2%E5%B7%9E.html"><div class="th"><img src="https://i.ytimg.com/vi/mkwzw6jorGA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">04</span></div><div class="bd"><div class="nm">アジア州</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2905-%E3%83%A8%E3%83%BC%E3%83%AD%E3%83%83%E3%83%91%E5%B7%9E.html"><div class="th"><img src="https://i.ytimg.com/vi/hyljo1DiiU4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">05</span></div><div class="bd"><div class="nm">ヨーロッパ州</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2906-%E3%82%A2%E3%83%95%E3%83%AA%E3%82%AB%E5%B7%9E.html"><div class="th"><img src="https://i.ytimg.com/vi/GEdX3kB1FlQ/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">06</span></div><div class="bd"><div class="nm">アフリカ州</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2907-%E5%8C%97%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E5%B7%9E.html"><div class="th"><img src="https://i.ytimg.com/vi/N3Cu073068M/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">07</span></div><div class="bd"><div class="nm">北アメリカ州</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2908-%E5%8D%97%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E5%B7%9E.html"><div class="th"><img src="https://i.ytimg.com/vi/N-Ayw10xKxY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">08</span></div><div class="bd"><div class="nm">南アメリカ州</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2909-%E3%82%AA%E3%82%BB%E3%82%A2%E3%83%8B%E3%82%A2%E5%B7%9E.html"><div class="th"><img src="https://i.ytimg.com/vi/wnTNF_hgOTU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">09</span></div><div class="bd"><div class="nm">オセアニア州</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2919-%E4%B8%96%E7%95%8C%E5%9C%B0%E7%90%86%E7%B7%8F%E3%81%BE%E3%81%A8%E3%82%81.html"><div class="th"><img src="https://i.ytimg.com/vi/tHxgh9u7cYc/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">19</span></div><div class="bd"><div class="nm">世界地理総まとめ</div><div class="ct">全200問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E5%9C%B0%E7%90%86%2920-%E6%97%A5%E6%9C%AC%E5%9C%B0%E7%90%86%E7%B7%8F%E3%81%BE%E3%81%A8%E3%82%81.html"><div class="th"><img src="https://i.ytimg.com/vi/qweffoYMEmg/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">20</span></div><div class="bd"><div class="nm">日本地理総まとめ</div><div class="ct">全200問・動画つき</div></div></a></div></section><section class="subj" style="--c:#c2552d"><h2>社会（歴史）<small>10 単元</small></h2><div class="grid"><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2901-%E4%BA%BA%E9%A1%9E%E3%81%AE%E8%AA%95%E7%94%9F%EF%BD%9E%E5%BC%A5%E7%94%9F%E6%99%82%E4%BB%A3.html"><div class="th"><img src="https://i.ytimg.com/vi/72LpD74wxmU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">01</span></div><div class="bd"><div class="nm">人類の誕生～弥生時代</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2902-%E5%BC%A5%E7%94%9F%E3%83%BB%E5%8F%A4%E5%A2%B3%E3%83%BB%E9%A3%9B%E9%B3%A5%E6%99%82%E4%BB%A3.html"><div class="th"><img src="https://i.ytimg.com/vi/tes8V4PqysM/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">02</span></div><div class="bd"><div class="nm">弥生・古墳・飛鳥時代</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2903-%E5%A5%88%E8%89%AF%E6%99%82%E4%BB%A3%E3%83%BB%E5%B9%B3%E5%AE%89%E6%99%82%E4%BB%A3.html"><div class="th"><img src="https://i.ytimg.com/vi/6ugPK_X7eL4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">03</span></div><div class="bd"><div class="nm">奈良時代・平安時代</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2904-%E6%AD%A6%E5%A3%AB%E3%81%AE%E3%81%8A%E3%81%93%E3%82%8A%EF%BD%9E%E9%8E%8C%E5%80%89%E6%99%82%E4%BB%A3.html"><div class="th"><img src="https://i.ytimg.com/vi/ZDKlQZ54lsA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">04</span></div><div class="bd"><div class="nm">武士のおこり～鎌倉時代</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2905-%E5%8D%97%E5%8C%97%E6%9C%9D%E3%83%BB%E5%AE%A4%E7%94%BA%E3%83%BB%E6%88%A6%E5%9B%BD%E6%99%82%E4%BB%A3.html"><div class="th"><img src="https://i.ytimg.com/vi/uLTZY0Wn0QY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">05</span></div><div class="bd"><div class="nm">南北朝・室町・戦国時代</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2906-%E5%A4%A7%E8%88%AA%E6%B5%B7%E6%99%82%E4%BB%A3%E3%83%BB%E5%AE%89%E5%9C%9F%E6%A1%83%E5%B1%B1%E6%99%82%E4%BB%A3.html"><div class="th"><img src="https://i.ytimg.com/vi/iCBgciFbK58/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">06</span></div><div class="bd"><div class="nm">大航海時代・安土桃山時代</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2907-%E6%B1%9F%E6%88%B8%E6%99%82%E4%BB%A31.html"><div class="th"><img src="https://i.ytimg.com/vi/CpWH-Faz_y8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">07</span></div><div class="bd"><div class="nm">江戸時代1</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2908-%E6%B1%9F%E6%88%B8%E6%99%82%E4%BB%A32.html"><div class="th"><img src="https://i.ytimg.com/vi/BP1HKEyvzyw/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">08</span></div><div class="bd"><div class="nm">江戸時代2</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2909-%E6%B1%9F%E6%88%B8%E6%99%82%E4%BB%A33.html"><div class="th"><img src="https://i.ytimg.com/vi/M8PF4FK8YEE/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">09</span></div><div class="bd"><div class="nm">江戸時代3</div><div class="ct">全30問・動画つき</div></div></a><a class="card" href="%E4%B8%AD%E5%AD%A6%E7%A4%BE%E4%BC%9A%28%E6%AD%B4%E5%8F%B2%2920-%E5%85%A8%E7%AF%84%E5%9B%B2%E7%B7%8F%E3%81%BE%E3%81%A8%E3%82%81.html"><div class="th"><img src="https://i.ytimg.com/vi/VJpvVNliJ-4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="no">20</span></div><div class="bd"><div class="nm">全範囲総まとめ</div><div class="ct">全200問・動画つき</div></div></a></div></section></div>
+<div class="yt"><p>新しい単元の動画は YouTube で毎日更新中。</p><a class="btn pri" href="https://www.youtube.com/channel/UCtqV0-lqCwfTtmECc4A13vg" target="_blank" rel="noopener">チャンネルを見る ▶</a></div>
 </main>
-<footer>わんスタ☆ ましろ先生の中学1問1答</footer>
+<footer>わんスタ☆【ましろ先生の中学1問1答】</footer>
 </body></html>
